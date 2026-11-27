@@ -24,13 +24,13 @@ class AuthenticatedSessionController extends Controller
 
         $user = Auth::user();
 
-        // Lire l'ancienne date AVANT d'écraser
+        // Lire l'ancienne date AVANT de l'écraser
         $ancienneConnexion = $user->derniere_connexion;
 
-        // Mettre en session pour l'afficher après redirect
+        // Mettre en session pour l'afficher après la redirection
         session(['derniere_connexion' => $ancienneConnexion]);
 
-        // Écraser avec la date actuelle
+        // Enregistrer la date actuelle
         $user->derniere_connexion = Carbon::now();
         $user->save();
 
