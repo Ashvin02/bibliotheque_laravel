@@ -4,7 +4,7 @@ Application web développée avec **Laravel** permettant de gérer les emprunts 
 
 Projet réalisé dans le cadre du **BTS SIO – option SLAM** (Solutions Logicielles et Applications Métiers).
 
-🌐 **Application en ligne** : [http://35.180.46.174](http://35.180.46.174)  
+🌐 **Application en ligne** : [http://15.236.8.70](http://15.236.8.70)  
 📁 **Compte rendu** : [https://ashvin-portfolio.dev/assets/projet-bibliotek.pdf](https://ashvinportfolio.dev/assets/projet-bibliotek.pdf)
 
 ---

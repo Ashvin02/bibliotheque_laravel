@@ -8,47 +8,50 @@ use App\Models\Emprunt;
 
 class EmpruntController extends Controller
 {
-
-// Affichage de la liste des livres disponibles
-public function index()
-{
-    $livres = Livre::where('disponible', true)
-                   ->orderBy('titre')
-                   ->paginate(15); // 15 livres par page
-
-    // Emprunts en cours de l'utilisateur connecté (pour info)
-    $empruntsEnCours = Emprunt::where('user_id', Auth::id())
-                               ->whereNull('date_retour')
-                               ->with('livre')
-                               ->get();
-
-    return view('emprunts.index', compact('livres', 'empruntsEnCours'));
-}
-
-// Emprunter un livre
-public function store(Request $request)
-{
-    $request->validate([
-        'livre_id' => 'required|exists:livres,id',
-    ]);
-
-    $livre = Livre::findOrFail($request->livre_id);
-
-    // Vérifier que le livre est toujours disponible
-    if (!$livre->disponible) {
-        return back()->with('error', 'Ce livre n\'est plus disponible.');
+    public function index()
+    {
+        $livres = Livre::where('disponible', true)->get();
+        return view('emprunt', compact('livres'));
     }
 
-    // Créer l'emprunt
-    Emprunt::create([
-        'user_id'      => Auth::id(),
-        'livre_id'     => $livre->id,
-        'date_emprunt' => Carbon::today(),
-    ]);
+    public function store(Request $request)
+    {
+        $livre = Livre::where('id', $request->livre_id)
+            ->where('disponible', true)
+            ->firstOrFail();
 
-    // Marquer le livre comme indisponible
-    $livre->update(['disponible' => false]);
+        Emprunt::create([
+            'user_id'      => auth()->id(),
+            'livre_id'     => $livre->id,
+            'date_emprunt' => now(),
+        ]);
 
-    return back()->with('success', "\"$livre->titre\" emprunté avec succès.");
-}
+        $livre->update(['disponible' => false]);
+
+        return redirect('/livres')->with('success', 'Livre emprunté avec succès.');
+    }
+
+    public function retour()
+    {
+        $idsEmpruntes = Emprunt::where('user_id', auth()->id())
+            ->whereNull('date_retour')
+            ->pluck('livre_id');
+
+        $livres = Livre::whereIn('id', $idsEmpruntes)->get();
+
+        return view('retour', compact('livres'));
+    }
+
+    public function storeRetour(Request $request)
+    {
+        $emprunt = Emprunt::where('user_id', auth()->id())
+            ->where('livre_id', $request->livre_id)
+            ->whereNull('date_retour')
+            ->firstOrFail();
+
+        $emprunt->update(['date_retour' => now()]);
+        Livre::where('id', $request->livre_id)->update(['disponible' => true]);
+
+        return redirect('/livres')->with('success', 'Livre retourné avec succès.');
+    }
 }

@@ -1,3 +1,5 @@
+@extends('template')
+@section('content')
 @php
     $derniere = session('derniere_connexion');
 @endphp
