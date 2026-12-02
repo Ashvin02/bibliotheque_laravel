@@ -1,11 +1,5 @@
 @extends('template')
 
-@if(session('error'))
-    <div class="alert alert-danger">{{ session('error') }}</div>
-@endif
-
-<p>Vous avez {{ $nombreEnCours }} emprunt(s) en cours sur {{ \App\Models\Emprunt::MAX_EN_COURS }}.</p>
-
 @section('content')
 
 <h2>Emprunter un livre</h2>
@@ -29,5 +23,11 @@
 <button type="submit">Emprunter</button>
 
 </form>
+
+@if(session('error'))
+    <div class="alert alert-danger">{{ session('error') }}</div>
+@endif
+
+<p>Vous avez {{ $nombreEnCours }} emprunt(s) en cours sur {{ \App\Models\Emprunt::MAX_EN_COURS }}.</p>
 
 @endsection
