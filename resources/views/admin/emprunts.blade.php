@@ -1,5 +1,11 @@
 @extends('template')
 
+@if(session('error'))
+    <div class="alert alert-danger">{{ session('error') }}</div>
+@endif
+
+<p>Vous avez {{ $nombreEnCours }} emprunt(s) en cours sur {{ \App\Models\Emprunt::MAX_EN_COURS }}.</p>
+
 @section('content')
 <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">

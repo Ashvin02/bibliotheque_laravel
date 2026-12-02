@@ -66,6 +66,7 @@
         <a href="{{ route('admin.livres') }}" class="btn btn-primary">📚 Gérer les livres</a>
         <a href="{{ route('admin.users') }}" class="btn btn-info text-white">👥 Gérer les utilisateurs</a>
         <a href="{{ route('admin.emprunts') }}" class="btn btn-warning">📋 Tous les emprunts</a>
+        <a href="{{ route('admin.retards') }}" class="btn btn-danger">⏳ Emprunts en retard</a>
     </div>
 
     {{-- Derniers emprunts --}}

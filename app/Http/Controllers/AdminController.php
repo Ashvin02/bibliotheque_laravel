@@ -121,4 +121,12 @@ class AdminController extends Controller
         $emprunt->livre->update(['disponible' => true]);
         return back()->with('success', 'Retour enregistré par l\'admin.');
     }
+
+    // Liste des emprunts en retard
+    public function retards()
+{
+    $emprunts = Emprunt::enRetard(Carbon::today());
+    $aujourdhui = Carbon::today();
+    return view('admin.retards', compact('emprunts', 'aujourdhui'));
+}
 }

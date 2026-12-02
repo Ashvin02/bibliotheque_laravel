@@ -30,6 +30,8 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout')->middleware('auth');
 
+Route::get('/livres', [LivreController::class, 'index'])->name('livres.index');
+
 Route::middleware('auth')->group(function () {
     Route::get('/compte', [CompteController::class, 'index'])->name('compte');
     Route::get('/emprunt', [EmpruntController::class, 'index'])->name('emprunt');
@@ -50,3 +52,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/emprunts', [AdminController::class, 'emprunts'])->name('emprunts');
     Route::patch('/emprunts/{emprunt}/retour', [AdminController::class, 'forcerRetour'])->name('emprunts.retour');
 });
+
+Route::get('/admin/retards', [AdminController::class, 'retards'])
+     ->middleware(['auth', 'admin'])
+     ->name('admin.retards');
