@@ -1,10 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Models\Livre;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CompteController;
 use App\Http\Controllers\EmpruntController;
+use App\Http\Controllers\LivreController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 
@@ -12,10 +12,7 @@ Route::get('/', function () {
     return view('accueil');
 });
 
-Route::get('/livres', function () {
-    $livres = Livre::all();
-    return view('livres', compact('livres'));
-})->name('livres');
+Route::get('/livres', [LivreController::class, 'index'])->name('livres');
 
 Route::get('/dashboard', function () {
     return redirect('/');
@@ -29,8 +26,6 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout')->middleware('auth');
-
-Route::get('/livres', [LivreController::class, 'index'])->name('livres.index');
 
 Route::middleware('auth')->group(function () {
     Route::get('/compte', [CompteController::class, 'index'])->name('compte');
@@ -51,8 +46,5 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::delete('/livres/{livre}', [AdminController::class, 'destroyLivre'])->name('livres.destroy');
     Route::get('/emprunts', [AdminController::class, 'emprunts'])->name('emprunts');
     Route::patch('/emprunts/{emprunt}/retour', [AdminController::class, 'forcerRetour'])->name('emprunts.retour');
+    Route::get('/retards', [AdminController::class, 'retards'])->name('retards');
 });
-
-Route::get('/admin/retards', [AdminController::class, 'retards'])
-     ->middleware(['auth', 'admin'])
-     ->name('admin.retards');
